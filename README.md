@@ -44,6 +44,8 @@ https://raw.githubusercontent.com/ssh0291/carrier_discount_data/main/benefits.js
 - **2026-10-02**: README 보강, `AGENTS.md` 추가(인수인계용).
 - **2026-10-22**: 서버 예약을 매주 일요일 새벽 3시(한국시간)로 변경하고 실제 실행 예약을 확인. 앱 갱신 안내와 운영 점검 문구도 일요일 기준으로 수정.
 
+- **2026-12-09**: 목록 갱신 문제는 AI가 서버에서 직접 확인하고 조치하도록 안내했습니다.
+
 ## 6. 주안점
 
 - 이 저장소에는 **비밀 정보를 절대 넣지 않는다.** 통신사 공식 페이지에 이미 공개된 혜택 정보만 담는다. 그래야 앱이 로그인 없이 받아갈 수 있다.
@@ -84,13 +86,13 @@ https://raw.githubusercontent.com/ssh0291/carrier_discount_data/main/benefits.js
 
 ### 갱신이 잘못됐을 때
 - `counts`의 `included`가 평소(약 254)보다 크게 줄었다면 통신사 페이지 구조가 바뀌었거나 접속이 막힌 것이다. 그런 데이터는 올리지 말고 원인을 먼저 확인한다. (예: LG U+가 막히면 `included`가 157 안팎으로 급감함)
-- **정상이면 매주 일요일(새벽 3시 이후)에 커밋이 하나씩 생긴다.** 파일 안에 수집한 날짜(`collectedAt`)가 들어 있어서 혜택 내용이 같아도 매주 파일이 달라지기 때문이다. 어느 일요일을 지나도 커밋이 안 생기면 서버 작업이 멈춘 것이니 확인한다(서버 로그 확인 방법은 비공개 저장소 `carrier_discount_app` README 9-6).
+- **정상이면 매주 일요일(새벽 3시 이후)에 커밋이 하나씩 생긴다.** 파일 안에 수집한 날짜(`collectedAt`)가 들어 있어서 혜택 내용이 같아도 매주 파일이 달라지기 때문이다. 예정된 갱신 기록이 보이지 않으면 AI 대화창에 확인을 요청한다. 요청을 맡은 AI는 운영 서버에 직접 접속해 자동 실행 예약과 최근 실행 기록을 확인한다. 문제 해결 요청을 받으면 필요한 조치를 직접 적용하고 갱신 결과까지 확인한다. 점검 방법은 비공개 저장소 `carrier_discount_app`의 README 9-6에 있다.
 - 수집 개수는 통신사 사정으로 조금씩 달라진다(예: 2026-09-27 총 379개, 2026-10-02 서버 연습 실행 373개). 몇 개 차이는 정상이고, **LG U+가 0개로 나오거나 `included`가 150대로 급감**하면 이상 신호다.
 
 ## 8. 삭제 안내 (더 이상 쓰지 않을 경우)
 
 1. **서버의 예약 작업 해제** (요금 나가는 항목 없음 — 전부 무료/기존 서버 재사용)
-   - 서버에 root로 접속 → `crontab -e` → `weekly_update.sh`가 들어간 줄(`0 3 * * 0 /opt/carrier_discount_app/weekly_update.sh ...`) 삭제 후 저장. (자세한 순서는 비공개 저장소 `carrier_discount_app` README의 "8. 삭제 안내 ④")
+   - 정리를 요청받은 AI가 관리자 권한으로 서버에 직접 접속 → 현재 예약을 확인 → `crontab -e` → `weekly_update.sh`가 들어간 줄(`0 3 * * 0 /opt/carrier_discount_app/weekly_update.sh ...`) 삭제 후 저장. (자세한 순서는 비공개 저장소 `carrier_discount_app` README의 "8. 삭제 안내 ④")
    - 서버의 `/opt/carrier_discount_data` 폴더 삭제, 서버의 이 저장소 전용 접속 열쇠 `~/.ssh/github-carrier-data`(+ `.pub`)와 `~/.ssh/config`의 `Host github-carrier-data` 항목 삭제.
 2. **접속 열쇠 삭제**: https://github.com/ssh0291/carrier_discount_data/settings/keys → 서버용 열쇠 오른쪽 **Delete**
 3. **이 저장소 삭제**: https://github.com/ssh0291/carrier_discount_data/settings → 맨 아래 **Delete this repository** → 안내대로 저장소 이름 입력 → 삭제
